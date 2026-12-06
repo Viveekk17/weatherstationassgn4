@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<h1>Weather Forecast</h1>
+<p class="sub">Enter a city to see the current weather and the forecast for the next few days.</p>
+
+<form action="/forecast" method="POST" class="box" novalidate>
+  <label for="city">City</label>
+  <input type="text" id="city" name="city" value="<%= form.city %>" placeholder="e.g. Nagpur">
+  <% if (errors.city) { %><p class="err"><%= errors.city %></p><% } %>
+
+  <label>Unit</label>
+  <div class="radios">
+    <label><input type="radio" name="unit" value="celsius" <%= form.unit === 'celsius' ? 'checked' : '' %>> Celsius</label>
+    <label><input type="radio" name="unit" value="fahrenheit" <%= form.unit === 'fahrenheit' ? 'checked' : '' %>> Fahrenheit</label>
+  </div>
+  <% if (errors.unit) { %><p class="err"><%= errors.unit %></p><% } %>
+
+  <label for="days">Forecast for</label>
+  <select id="days" name="days">
+    <option value="">-- select --</option>
+    <% ['3', '5', '7'].forEach(function (d) { %>
+      <option value="<%= d %>" <%= form.days === d ? 'selected' : '' %>><%= d %> days</option>
+    <% }) %>
+  </select>
+  <% if (errors.days) { %><p class="err"><%= errors.days %></p><% } %>
+
+  <button type="submit">Get Forecast</button>
+</form>
+
+<%- include('partials/footer') %>

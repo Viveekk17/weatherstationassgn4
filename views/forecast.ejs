@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+<h1><%= data.place %></h1>
+<p class="sub">Lat <%= data.lat %>, Lon <%= data.lon %> &middot; <%= data.timezone %> &middot; updated <%= data.current.time %></p>
+
+<div class="box now">
+  <div class="big"><%= data.current.temp %><%= data.symbol %></div>
+  <div>
+    <b><%= data.current.text %></b><br>
+    Feels like <%= data.current.feels %><%= data.symbol %><br>
+    Humidity <%= data.current.humidity %>% &middot; Wind <%= data.current.wind %> km/h
+  </div>
+</div>
+
+<h2><%= days %> Day Forecast</h2>
+<table>
+  <tr>
+    <th>Day</th><th>Weather</th><th>Max</th><th>Min</th><th>Rain chance</th><th>Sunrise</th><th>Sunset</th>
+  </tr>
+  <% data.daily.forEach(function (d) { %>
+  <tr>
+    <td><%= d.date %></td>
+    <td><%= d.text %></td>
+    <td><%= d.max %><%= data.symbol %></td>
+    <td><%= d.min %><%= data.symbol %></td>
+    <td><%= d.rain %>%</td>
+    <td><%= d.sunrise %></td>
+    <td><%= d.sunset %></td>
+  </tr>
+  <% }) %>
+</table>
+
+<p><a href="/">&larr; Search another city</a></p>
+
+<%- include('partials/footer') %>

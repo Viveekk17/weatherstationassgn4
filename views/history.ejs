@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+
+<h1>Recent Searches</h1>
+
+<% if (history.length === 0) { %>
+  <p>No searches yet. <a href="/">Search a city</a></p>
+<% } else { %>
+  <table>
+    <tr><th>#</th><th>City</th><th>Searched at</th></tr>
+    <% history.forEach(function (h, i) { %>
+    <tr><td><%= i + 1 %></td><td><%= h.city %></td><td><%= h.at %></td></tr>
+    <% }) %>
+  </table>
+<% } %>
+
+<%- include('partials/footer') %>
