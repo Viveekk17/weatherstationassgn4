@@ -27,4 +27,7 @@ npm start
 ```
 Open http://localhost:3000
 
-Weather data: [Open-Meteo](https://open-meteo.com/) (no API key needed)
+## Weather data
+- Main: [Open-Meteo](https://open-meteo.com/) (no API key needed)
+- Backup: [Photon](https://photon.komoot.io/) for city search and [MET Norway](https://api.met.no/) for the forecast.
+  Used when Open-Meteo returns an error, e.g. 429 Too Many Requests on Render's shared IPs.

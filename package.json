@@ -12,7 +12,9 @@
   "author": "Singh Vivek Sunilkumar",
   "license": "ISC",
   "dependencies": {
+    "@photostructure/tz-lookup": "^11.8.0",
     "ejs": "^7.0.2",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "suncalc": "^2.1.4"
   }
 }
